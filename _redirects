@@ -9,3 +9,5 @@
 /partners /partners.html 200
 /thank-you.html /thank-you/ 301
 /thank-you /thank-you/ 301
+/homeowner-options https://trmm-onedesk.pages.dev/homeowner-options/ 302
+/homeowner-options/ https://trmm-onedesk.pages.dev/homeowner-options/ 302

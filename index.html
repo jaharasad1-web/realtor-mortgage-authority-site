@@ -3,12 +3,15 @@
   const formatDate = date => {const [y,m,d]=date.split("-").map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});};
   async function updateTicker(){
     try{
-      const response=await fetch("/api/market-ticker",{cache:"no-cache"});
+      const response=await fetch("/market-ticker.json",{cache:"no-cache"});
       if(!response.ok)throw Error("Market data unavailable");
       const payload=await response.json();
       const rates=payload.rates;
       for(const id of ["MORTGAGE30US","MORTGAGE15US","MORTGAGEFHA","MORTGAGEVA","DGS2","DGS10"]){
-        if(!rates?.[id] || !Number.isFinite(rates[id].value))throw Error("Incomplete data");
+        const row = rates?.[id];
+        if(!row || !Number.isFinite(row.value) || !/^\d{4}-\d{2}-\d{2}$/.test(row.date))throw Error("Incomplete data");
+        const age = (Date.now()-Date.parse(row.date+"T00:00:00Z"))/86400000;
+        if(!Number.isFinite(age) || age < -1 || age >= 8)throw Error("Market data is out of date");
       }
       document.querySelectorAll("[data-trmm-rate]").forEach(el=>{el.textContent=rates[el.dataset.trmmRate].value.toFixed(2)+"%";});
       const dates="MND national averages "+formatDate(rates.MORTGAGE30US.date)+" • Treasury "+formatDate(rates.DGS10.date);

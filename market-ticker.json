@@ -1,0 +1,29 @@
+{
+  "source": "Mortgage News Daily Rate Index / U.S. Treasury",
+  "rates": {
+    "MORTGAGE30US": {
+      "date": "2026-12-08",
+      "value": 7.35
+    },
+    "MORTGAGE15US": {
+      "date": "2026-12-08",
+      "value": 6.95
+    },
+    "MORTGAGEFHA": {
+      "date": "2026-12-08",
+      "value": 6.96
+    },
+    "MORTGAGEVA": {
+      "date": "2026-12-08",
+      "value": 6.97
+    },
+    "DGS2": {
+      "date": "2026-12-08",
+      "value": 4.83
+    },
+    "DGS10": {
+      "date": "2026-12-08",
+      "value": 5.01
+    }
+  }
+}
